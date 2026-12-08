@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)file:///C:/Users/Administrator/Downloads/ugly_duckling_story_step1.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>미운 오리 새끼 - 그림으로 먼저 듣기</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --card: #ffffff;
+      --ink: #22252a;
+      --muted: #5d6470;
+      --accent: #2c6e63;
+      --accent-soft: #e6f2ef;
+      --border: #e2dfd7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .player {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(24, 30, 38, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .step-indicator {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stage-wrap {
+      position: relative;
+      background: #eef6f8;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    svg.scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes bobGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    @keyframes driftWind {
+      0% { transform: translateX(-18px); opacity: 0.35; }
+      50% { opacity: 0.85; }
+      100% { transform: translateX(24px); opacity: 0.35; }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .anim-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .anim-bob { animation: bobGentle 2.4s ease-in-out infinite; transform-origin: center; }
+    .anim-wind { animation: driftWind 3.6s ease-in-out infinite; }
+    .anim-sparkle { animation: sparkle 2.6s ease-in-out infinite; transform-origin: center; }
+
+    .caption-box {
+      padding: 20px 24px 16px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .scene-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .narration-ko {
+      font-size: 20px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .narration-en {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hidden-caption .narration-ko,
+    .hidden-caption .narration-en {
+      filter: blur(7px);
+      user-select: none;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 8px;
+      padding: 0 24px 14px;
+    }
+
+    .dot {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--accent);
+    }
+
+    .controls {
+      padding: 14px 24px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.ctrl {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.ctrl:hover {
+      background: #f5f5f3;
+    }
+
+    button.ctrl.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.ctrl.primary:hover {
+      background: #235950;
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 24px 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="player">
+    <div class="header">
+      <div>
+        <span class="badge">1단계 · 그림으로 먼저 듣기</span>
+        <span class="title">Lesson 1. 미운 오리 새끼</span>
+      </div>
+      <div class="step-indicator" id="stepIndicator">6 / 6</div>
+    </div>
+
+    <div class="stage-wrap" id="stageWrap">
+          <svg class="scene" viewBox="0 0 800 450">
+            <rect width="800" height="265" fill="#e0f7fa"></rect>
+            <circle cx="140" cy="80" r="36" fill="#ffe082" class="anim-sparkle"></circle>
+            <rect y="265" width="800" height="185" fill="#4dd0e1"></rect>
+            <g class="anim-float">
+              <ellipse cx="400" cy="252" rx="64" ry="32" fill="#ffffff"></ellipse>
+              <path d="M448 242 Q482 188 460 148" stroke="#ffffff" stroke-width="18" fill="none" stroke-linecap="round"></path>
+              <circle cx="460" cy="145" r="14" fill="#ffffff"></circle>
+              <polygon points="474,144 495,149 474,154" fill="#ff9800"></polygon>
+              <circle cx="463" cy="142" r="2.5" fill="#222"></circle>
+            </g>
+            <g opacity="0.45" class="anim-sparkle">
+              <ellipse cx="400" cy="325" rx="62" ry="26" fill="#ffffff"></ellipse>
+              <path d="M446 332 Q478 375 458 405" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round"></path>
+            </g>
+          </svg>
+        </div>
+
+    <div class="caption-box" id="captionBox">
+      <div class="scene-label" id="sceneLabel">6. 멋진 백조로 성장</div>
+      <div class="narration-ko" id="narrationKo">물에 비친 모습을 보니까 미운 오리 새끼가 멋진 백조가 되었어요!</div>
+      <div class="narration-en" id="narrationEn">Looking at the reflection in the water, the ugly duckling became a wonderful swan!</div>
+    </div>
+
+    <div class="progress-dots" id="progressDots"><button class="dot" aria-label="장면 1"></button><button class="dot" aria-label="장면 2"></button><button class="dot" aria-label="장면 3"></button><button class="dot" aria-label="장면 4"></button><button class="dot" aria-label="장면 5"></button><button class="dot active" aria-label="장면 6"></button></div>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button class="ctrl" id="prevBtn">← 이전</button>
+        <button class="ctrl" id="nextBtn">다음 →</button>
+      </div>
+      <div class="btn-group">
+        <button class="ctrl primary" id="listenBtn">🔊 듣기</button>
+        <button class="ctrl" id="captionBtn">👁 자막 숨기기</button>
+        <button class="ctrl" id="autoBtn">▶ 자동 재생</button>
+      </div>
+    </div>
+
+    <div class="status-note" id="statusNote">
+      브라우저에 내장된 한국어 음성(TTS)으로 자동 읽어줍니다. 소리 버튼(🔊 듣기)을 눌러 시작해 보세요!
+    </div>
+  </main>
+
+  <script>
+    const scenes = [
+      {
+        label: "1. 알에서 태어나다",
+        ko: "엄마 오리가 알을 품었어요. 알에서 아기 오리들이 나왔어요.",
+        en: "Mother duck sat on eggs. Baby ducks came out of the eggs.",
+        svg: `
+          <svg class="scene" viewBox="0 0 800 450">
+            <rect width="800" height="310" fill="#dff1f7"/>
+            <circle cx="670" cy="85" r="42" fill="#ffe082" class="anim-sparkle"/>
+            <path d="M0 310 Q400 285 800 310 L800 450 L0 450 Z" fill="#a8d582"/>
+            <ellipse cx="360" cy="335" rx="135" ry="30" fill="#8d6e63"/>
+            <ellipse cx="360" cy="328" rx="115" ry="20" fill="#a1887f"/>
+            <g class="anim-bob">
+              <ellipse cx="305" cy="322" rx="16" ry="22" fill="#fffdf7" stroke="#bcaaa4" stroke-width="2"/>
+              <ellipse cx="340" cy="324" rx="16" ry="22" fill="#fffdf7" stroke="#bcaaa4" stroke-width="2"/>
+            </g>
+            <path d="M405 324 L415 312 L425 322 L435 310 L442 332 L405 332 Z" fill="#fffdf7" stroke="#bcaaa4" stroke-width="2"/>
+            <g class="anim-float">
+              <circle cx="425" cy="300" r="14" fill="#ffd54f"/>
+              <circle cx="436" cy="285" r="10" fill="#ffd54f"/>
+              <polygon points="445,284 456,287 445,290" fill="#ff8f00"/>
+              <circle cx="438" cy="283" r="2" fill="#222"/>
+            </g>
+            <g class="anim-float">
+              <ellipse cx="220" cy="305" rx="58" ry="38" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+              <circle cx="268" cy="258" r="24" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+              <polygon points="290,256 312,262 290,268" fill="#ff9800"/>
+              <circle cx="274" cy="253" r="3" fill="#222"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        label: "2. 다른 모습",
+        ko: "한 아기 오리가 다른 형제들보다 크고 회색이었어요.",
+        en: "One baby duck was bigger and gray compared to the other siblings.",
+        svg: `
+          <svg class="scene" viewBox="0 0 800 450">
+            <rect width="800" height="315" fill="#e8f4f8"/>
+            <rect y="315" width="800" height="135" fill="#b7e1a1"/>
+            <g class="anim-bob">
+              <ellipse cx="210" cy="335" rx="26" ry="18" fill="#ffd54f"/>
+              <circle cx="232" cy="314" r="13" fill="#ffd54f"/>
+              <polygon points="244,313 256,316 244,319" fill="#ff8f00"/>
+              <circle cx="235" cy="311" r="2.2" fill="#222"/>
+            </g>
+            <g class="anim-bob">
+              <ellipse cx="315" cy="338" rx="25" ry="17" fill="#ffd54f"/>
+              <circle cx="336" cy="318" r="12.5" fill="#ffd54f"/>
+              <polygon points="348,317 359,320 348,323" fill="#ff8f00"/>
+              <circle cx="339" cy="315" r="2.2" fill="#222"/>
+            </g>
+            <g class="anim-float">
+              <ellipse cx="515" cy="318" rx="52" ry="35" fill="#90a4ae" stroke="#607d8b" stroke-width="2"/>
+              <circle cx="558" cy="282" r="21" fill="#90a4ae" stroke="#607d8b" stroke-width="2"/>
+              <polygon points="578,280 598,285 578,290" fill="#78909c"/>
+              <circle cx="563" cy="278" r="3" fill="#222"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        label: "3. 놀림과 슬픔",
+        ko: "다른 오리들이 “넌 못생겼어!” 하고 놀렸어요. 미운 오리 새끼가 슬펐어요.",
+        en: "Other ducks teased, “You’re ugly!” The ugly duckling felt sad.",
+        svg: `
+          <svg class="scene" viewBox="0 0 800 450">
+            <rect width="800" height="320" fill="#edf2f7"/>
+            <rect y="320" width="800" height="130" fill="#c5e1a5"/>
+            <rect x="155" y="135" width="235" height="56" rx="16" fill="#fff" stroke="#90a4ae" stroke-width="2"/>
+            <text x="272" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#37474f">넌 못생겼어!</text>
+            <g class="anim-bob">
+              <ellipse cx="235" cy="330" rx="30" ry="20" fill="#ffd54f"/>
+              <circle cx="262" cy="306" r="14" fill="#ffd54f"/>
+              <polygon points="276,305 290,308 276,312" fill="#ff8f00"/>
+              <circle cx="265" cy="303" r="2.2" fill="#222"/>
+            </g>
+            <g class="anim-float">
+              <ellipse cx="535" cy="322" rx="46" ry="32" fill="#90a4ae"/>
+              <circle cx="570" cy="296" r="19" fill="#90a4ae"/>
+              <polygon points="588,298 604,303 588,307" fill="#78909c"/>
+              <circle cx="574" cy="293" r="2.5" fill="#222"/>
+              <path d="M574 300 Q570 312 574 320 Q578 312 574 300 Z" fill="#4fc3f7" class="anim-sparkle"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        label: "4. 집을 떠나고 추운 겨울",
+        ko: "미운 오리 새끼가 집을 떠났어요. 추운 겨울이 왔어요.",
+        en: "The ugly duckling left home. Cold winter came.",
+        svg: `
+          <svg class="scene" viewBox="0 0 800 450">
+            <rect width="800" height="315" fill="#cfd8dc"/>
+            <rect y="315" width="800" height="135" fill="#eceff1"/>
+            <path d="M120 315 L120 150 M120 210 L85 175 M120 195 L155 160" stroke="#78909c" stroke-width="8" stroke-linecap="round"/>
+            <g class="anim-wind" stroke="#90a4ae" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M220 120 Q310 105 390 120"/>
+              <path d="M320 165 Q420 150 520 165"/>
+            </g>
+            <circle cx="250" cy="90" r="5" fill="#fff" class="anim-sparkle"/>
+            <circle cx="460" cy="80" r="6" fill="#fff" class="anim-sparkle"/>
+            <circle cx="620" cy="120" r="5" fill="#fff" class="anim-sparkle"/>
+            <g class="anim-float">
+              <ellipse cx="430" cy="318" rx="44" ry="30" fill="#78909c"/>
+              <circle cx="466" cy="290" r="18" fill="#78909c"/>
+              <polygon points="484,289 500,293 484,297" fill="#607d8b"/>
+              <circle cx="470" cy="287" r="2.5" fill="#222"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        label: "5. 봄과 호수의 백조",
+        ko: "봄이 왔어요. 호수에 아름다운 백조가 있었어요.",
+        en: "Spring came. There was a beautiful swan on the lake.",
+        svg: `
+          <svg class="scene" viewBox="0 0 800 450">
+            <rect width="800" height="270" fill="#e1f5fe"/>
+            <circle cx="660" cy="85" r="38" fill="#fff176" class="anim-sparkle"/>
+            <circle cx="130" cy="180" r="55" fill="#f8bbd0"/>
+            <circle cx="175" cy="195" r="45" fill="#f48fb1"/>
+            <rect x="145" y="210" width="16" height="65" fill="#8d6e63"/>
+            <rect y="270" width="800" height="180" fill="#81d4fa"/>
+            <path d="M120 330 Q200 320 280 330 M480 370 Q570 360 660 370" stroke="#e1f5fe" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <g class="anim-float">
+              <ellipse cx="430" cy="315" rx="62" ry="32" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+              <path d="M475 305 Q505 255 485 215" stroke="#ffffff" stroke-width="18" fill="none" stroke-linecap="round"/>
+              <circle cx="485" cy="212" r="14" fill="#ffffff"/>
+              <polygon points="499,211 520,216 499,221" fill="#ff9800"/>
+              <circle cx="488" cy="209" r="2.5" fill="#222"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        label: "6. 멋진 백조로 성장",
+        ko: "물에 비친 모습을 보니까 미운 오리 새끼가 멋진 백조가 되었어요!",
+        en: "Looking at the reflection in the water, the ugly duckling became a wonderful swan!",
+        svg: `
+          <svg class="scene" viewBox="0 0 800 450">
+            <rect width="800" height="265" fill="#e0f7fa"/>
+            <circle cx="140" cy="80" r="36" fill="#ffe082" class="anim-sparkle"/>
+            <rect y="265" width="800" height="185" fill="#4dd0e1"/>
+            <g class="anim-float">
+              <ellipse cx="400" cy="252" rx="64" ry="32" fill="#ffffff"/>
+              <path d="M448 242 Q482 188 460 148" stroke="#ffffff" stroke-width="18" fill="none" stroke-linecap="round"/>
+              <circle cx="460" cy="145" r="14" fill="#ffffff"/>
+              <polygon points="474,144 495,149 474,154" fill="#ff9800"/>
+              <circle cx="463" cy="142" r="2.5" fill="#222"/>
+            </g>
+            <g opacity="0.45" class="anim-sparkle">
+              <ellipse cx="400" cy="325" rx="62" ry="26" fill="#ffffff"/>
+              <path d="M446 332 Q478 375 458 405" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `
+      }
+    ];
+
+    let current = 0;
+    let autoTimer = null;
+    let isAuto = false;
+    let hideCaption = false;
+
+    const stageWrap = document.getElementById("stageWrap");
+    const captionBox = document.getElementById("captionBox");
+    const stepIndicator = document.getElementById("stepIndicator");
+    const sceneLabel = document.getElementById("sceneLabel");
+    const narrationKo = document.getElementById("narrationKo");
+    const narrationEn = document.getElementById("narrationEn");
+    const progressDots = document.getElementById("progressDots");
+    const statusNote = document.getElementById("statusNote");
+    const autoBtn = document.getElementById("autoBtn");
+    const captionBtn = document.getElementById("captionBtn");
+
+    function speakKorean(text, onEnd) {
+      if (!("speechSynthesis" in window)) {
+        statusNote.textContent = "이 브라우저는 음성 합성을 지원하지 않아 자막으로만 표시됩니다.";
+        if (onEnd) setTimeout(onEnd, 2600);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ko-KR";
+      utter.rate = 0.9;
+      if (onEnd) utter.onend = onEnd;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderDots() {
+      progressDots.innerHTML = "";
+      scenes.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (idx === current ? " active" : "");
+        dot.setAttribute("aria-label", `장면 ${idx + 1}`);
+        dot.addEventListener("click", () => {
+          stopAuto();
+          goTo(idx, true);
+        });
+        progressDots.appendChild(dot);
+      });
+    }
+
+    function goTo(index, shouldSpeak = true) {
+      current = (index + scenes.length) % scenes.length;
+      const item = scenes[current];
+      stageWrap.innerHTML = item.svg;
+      stepIndicator.textContent = `${current + 1} / ${scenes.length}`;
+      sceneLabel.textContent = item.label;
+      narrationKo.textContent = item.ko;
+      narrationEn.textContent = item.en;
+      renderDots();
+      if (shouldSpeak) {
+        speakKorean(item.ko, isAuto ? () => {
+          autoTimer = setTimeout(() => goTo(current + 1, true), 700);
+        } : null);
+      }
+    }
+
+    function stopAuto() {
+      isAuto = false;
+      clearTimeout(autoTimer);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      autoBtn.textContent = "▶ 자동 재생";
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      stopAuto();
+      goTo(current - 1, true);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      stopAuto();
+      goTo(current + 1, true);
+    });
+
+    document.getElementById("listenBtn").addEventListener("click", () => {
+      speakKorean(scenes[current].ko);
+    });
+
+    captionBtn.addEventListener("click", () => {
+      hideCaption = !hideCaption;
+      captionBox.classList.toggle("hidden-caption", hideCaption);
+      captionBtn.textContent = hideCaption ? "👁 자막 보이기" : "👁 자막 숨기기";
+    });
+
+    autoBtn.addEventListener("click", () => {
+      if (isAuto) {
+        stopAuto();
+      } else {
+        isAuto = true;
+        autoBtn.textContent = "⏸ 정지";
+        goTo(current, true);
+      }
+    });
+
+    goTo(0, false);
+  </script>
+
+
+</body></html>
